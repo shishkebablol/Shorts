@@ -12,9 +12,9 @@ H=functools.partial(Q,directory=ROOT)
 socketserver.TCPServer.allow_reuse_address=True
 srv=socketserver.TCPServer(('127.0.0.1',0),H);threading.Thread(target=srv.serve_forever,daemon=True).start()
 still=bool(args)
-if args==['--stills']: frames=[(s['start']+s['end'])/2 for s in TM['seg']]
-elif args: frames=[float(x) for x in args]
-else:
+frames=[float(x) for x in args if x!='--stills']
+if '--stills' in args: frames=sorted(frames+[(s['start']+s['end'])/2 for s in TM['seg']])
+if not args:
     frames=[i/FPS for i in range(int(T*FPS))]
     ff=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','image2pipe','-framerate',str(FPS),'-c:v','mjpeg','-i','-','-c:v','libx264','-preset','veryfast','-crf','17','-pix_fmt','yuv420p',f'{ep}/visual.mp4'],stdin=subprocess.PIPE)
 if still:

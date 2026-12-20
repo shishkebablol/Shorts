@@ -12,10 +12,13 @@ export SSL_CERT_FILE=/root/.ccr/ca-bundle.crt
 Playwright and Chromium are already installed in this environment. ffmpeg is at /usr/local/bin/ffmpeg.
 
 ## 1. Pick the work (calendar.csv)
-Columns: `id, planned_publish, topic, angle, status, youtube_id, slug, note`. Statuses: `planned`, `in_progress`, `scheduled`, `failed`.
-- Count rows with `status=scheduled` and `planned_publish` in the future. **If there are 10 or more, stop: the buffer is full.**
+Columns: `id, planned_publish, topic, angle, status, youtube_id, slug, drive_id, note`. Statuses: `planned`, `in_progress`, `rendered` (finished and hosted on Drive, not yet on YouTube), `scheduled`, `failed`.
+
+**Upload backlog first (cheap, do it every run):** for each `rendered` row, oldest first, give it a publish time (rule below) and run step 6.4 with its `drive_id`. If Windsor says the daily upload limit is reached, stop uploading: leave the row `rendered`, set note `waiting for upload quota`, and go on to production. On success, set the row `scheduled` and push.
+
+**Production:** do it only if, after the backlog step, there are fewer than 10 rows that are `rendered` or future `scheduled`. Otherwise commit and stop.
 - Otherwise take the first `planned` row. Treat an `in_progress` row older than 2 hours as `planned`: a crashed run left it behind.
-- **Publish time:** use `planned_publish` if it is at least 40 minutes from now. Otherwise use the next free slot (08:00, 12:00, 16:00, 20:00 or 23:30 Asia/Kolkata) that is at least 40 minutes away and not already used by a scheduled row. Write that time back into `planned_publish`.
+- **Publish time** (also used for backlog uploads): use `planned_publish` if it is at least 40 minutes from now. Otherwise use the next free slot (08:00, 12:00, 16:00, 20:00 or 23:30 Asia/Kolkata) that is at least 40 minutes away and not already used by a scheduled row. Write that time back into `planned_publish`.
 - **Claim it first:** set `status=in_progress` and `note=claimed <UTC time>`, then commit and push right away (`git commit -am "claim <id>" && git push`). If the push is rejected, pull with rebase and pick again.
 - Slug format: `<id>-<short-kebab-topic>`. Put the episode in `episodes/<slug>/`.
 
@@ -60,10 +63,11 @@ python3 engine/finish.py episodes/<slug>    # sound design + final.mp4 + upload.
 1. `sha256sum episodes/<slug>/upload.mp4`
 2. Google Drive `create_file`: title `<slug>.mp4`, contentMimeType `video/mp4`, parentId `1p0325GKSPzc_jYE2so7v1bG5vAcQOn4q`, disableConversionToGoogleType true, base64Content `sha256:<hash>:<absolute path>`.
 3. Google Drive `share_file`: that file id, permissionId `anyoneWithLink`, role `reader`.
-4. Windsor `youtube_upload_video`: account `234024`, video_url `https://drive.google.com/uc?export=download&id=<fileId>`, the title, description and tags from script.json, category_id `28`, made_for_kids false, privacy_status `private`, publish_at = the row's planned_publish (ISO with +05:30).
+4. Write the Drive file id into the row's `drive_id` and set `status=rendered`, then commit and push. This way the finished video is never lost.
+5. Windsor `youtube_upload_video`: account `234024`, video_url `https://drive.google.com/uc?export=download&id=<fileId>`, the title, description and tags from script.json, category_id `28`, made_for_kids false, privacy_status `private`, publish_at = the row's planned_publish (ISO with +05:30).
 
 ## 7. Record and push
-Set the row to `status=scheduled`, `youtube_id=<id>`, `slug=<slug>`, `note=` (empty). Commit script.json, scene.js, timing.json and calendar.csv (media is gitignored), then push. If something failed and can't be fixed, set `status=failed` with a short note, push, and stop.
+If the upload worked, set `status=scheduled`, `youtube_id=<id>` and `note=` (empty). If the daily upload limit was hit, leave it `rendered` with note `waiting for upload quota`: a later run uploads it. Commit script.json, scene.js, timing.json and calendar.csv (media is gitignored), then push. If something failed and can't be fixed, set `status=failed` with a short note, push, and stop.
 
 ## 8. Calendar top-up
 If fewer than 15 rows are `planned`, append 25 new topics: 3D-friendly science and curiosity subjects that aren't already in the file, each with a one-line hook angle and blank planned_publish. They get slots when picked.
