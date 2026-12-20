@@ -4,3 +4,4 @@ episodes/*/*.wav
 episodes/*/*.mp4
 episodes/*/stills/
 episodes/*/_sfx/
+*.log*
