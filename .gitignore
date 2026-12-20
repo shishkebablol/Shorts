@@ -1,0 +1,6 @@
+node_modules/
+episodes/*/*.mp3
+episodes/*/*.wav
+episodes/*/*.mp4
+episodes/*/stills/
+episodes/*/_sfx/
