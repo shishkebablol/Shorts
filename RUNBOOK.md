@@ -1,6 +1,13 @@
 # Shorts Farm runbook (one run = one finished, scheduled Short)
 
-Faceless 3D-animated science explainer Shorts. A scheduled task runs this every hour. Each run makes AT MOST ONE video and exits. Videos are uploaded ahead of time as private with `publish_at`, so YouTube publishes them on time even if a run is skipped or the usage limit is hit.
+Faceless 3D-animated science explainer Shorts. A scheduled task runs this every hour. Each run makes AT MOST ONE video and exits.
+**Current cadence: 1 upload a day** (Windsor free plan quota: 1 YouTube upload a day, which resets at midnight Pacific, about 13:30 IST). Publish time is 20:00 IST every day. Settings are in `state.json`.
+
+## Gate (run this first, every run)
+`python3 engine/status.py` prints `UPLOAD`, `PRODUCE`, both, or `NOTHING_TO_DO`.
+- `NOTHING_TO_DO`: commit nothing, reply with one line, and stop. Don't read the rest of this file.
+- `UPLOAD`: do the upload backlog step (section 1) for exactly one `rendered` row.
+- `PRODUCE`: make one new video (sections 1 to 7). Videos are uploaded ahead of time as private with `publish_at`, so YouTube publishes them on time even if a run is skipped or the usage limit is hit.
 
 Reference episode: `episodes/001-blackhole-die-twice/` (script.json + scene.js). Read both before writing a new one, and match their quality.
 
@@ -14,11 +21,12 @@ Playwright and Chromium are already installed in this environment. ffmpeg is at 
 ## 1. Pick the work (calendar.csv)
 Columns: `id, planned_publish, topic, angle, status, youtube_id, slug, drive_id, note`. Statuses: `planned`, `in_progress`, `rendered` (finished and hosted on Drive, not yet on YouTube), `scheduled`, `failed`.
 
-**Upload backlog first (cheap, do it every run):** for each `rendered` row, oldest first, give it a publish time (rule below) and run step 6.5 with its `drive_id`. If Windsor says the daily upload limit is reached, stop uploading: leave the row `rendered`, set note `waiting for upload quota`, and go on to production. On success, set the row `scheduled` and push.
-
-**Production:** do it only if, after the backlog step, there are fewer than 10 rows that are `rendered` or future `scheduled`. Otherwise commit and stop.
+**Upload backlog (only when the gate says UPLOAD):** take the oldest `rendered` row, give it a publish time (rule below) and run step 6.5 with its `drive_id`.
+- On success: set the row to `scheduled` with its `youtube_id`, and set `state.json` `last_upload_utc` to now (UTC ISO).
+- If Windsor says the daily upload limit is reached: leave the row `rendered`, and set `state.json` `quota_blocked_until_utc` to the next midnight in America/Los_Angeles, converted to UTC.
+Commit and push either way.
 - Otherwise take the first `planned` row. Treat an `in_progress` row older than 2 hours as `planned`: a crashed run left it behind.
-- **Publish time** (also used for backlog uploads): use `planned_publish` if it is at least 40 minutes from now. Otherwise use the next free slot (08:00, 12:00, 16:00, 20:00 or 23:30 Asia/Kolkata) that is at least 40 minutes away and not already used by a scheduled row. Write that time back into `planned_publish`.
+- **Publish time** (also used for backlog uploads): use `planned_publish` if it is at least 40 minutes from now and no other scheduled row uses that day. Otherwise use the next day at 20:00 Asia/Kolkata that is at least 40 minutes away and not already used by a scheduled row. Write that time back into `planned_publish`. One video a day, never two on the same day.
 - **Claim it first:** set `status=in_progress` and `note=claimed <UTC time>`, then commit and push right away (`git commit -am "claim <id>" && git push`). If the push is rejected, pull with rebase and pick again.
 - Slug format: `<id>-<short-kebab-topic>`. Put the episode in `episodes/<slug>/`.
 
@@ -64,10 +72,13 @@ python3 engine/finish.py episodes/<slug>    # sound design + final.mp4 + upload.
 2. Google Drive `create_file`: title `<slug>.mp4`, contentMimeType `video/mp4`, parentId `1p0325GKSPzc_jYE2so7v1bG5vAcQOn4q`, disableConversionToGoogleType true, base64Content `sha256:<hash>:<absolute path>`.
 3. Google Drive `share_file`: that file id, permissionId `anyoneWithLink`, role `reader`.
 4. Write the Drive file id into the row's `drive_id` and set `status=rendered`, then commit and push. This way the finished video is never lost.
-5. Windsor `youtube_upload_video`: account `234024`, video_url `https://drive.google.com/uc?export=download&id=<fileId>`, the title, description and tags from script.json, category_id `28`, made_for_kids false, privacy_status `private`, publish_at = the row's planned_publish (ISO with +05:30).
+5. Only if `python3 engine/status.py` now includes UPLOAD: Windsor `youtube_upload_video`: account `234024`, video_url `https://drive.google.com/uc?export=download&id=<fileId>`, the title, description and tags from script.json, category_id `28`, made_for_kids false, privacy_status `private`, publish_at = the row's planned_publish (ISO with +05:30).
 
 ## 7. Record and push
-If the upload worked, set `status=scheduled`, `youtube_id=<id>` and `note=` (empty). If the daily upload limit was hit, leave it `rendered` with note `waiting for upload quota`: a later run uploads it. Commit script.json, scene.js, timing.json and calendar.csv (media is gitignored), then push. If something failed and can't be fixed, set `status=failed` with a short note, push, and stop.
+If the upload worked, set `status=scheduled`, `youtube_id=<id>` and `note=` (empty). If the daily upload limit was hit, leave it `rendered` and set `quota_blocked_until_utc` as in section 1: a later run uploads it. On success, update `last_upload_utc`. Also commit `state.json`. Commit script.json, scene.js, timing.json and calendar.csv (media is gitignored), then push. If something failed and can't be fixed, set `status=failed` with a short note, push, and stop.
 
 ## 8. Calendar top-up
-If fewer than 15 rows are `planned`, append 25 new topics: 3D-friendly science and curiosity subjects that aren't already in the file, each with a one-line hook angle and blank planned_publish. They get slots when picked.
+If fewer than 15 rows are `planned`, append 25 new topics: 3D-friendly science and curiosity subjects that aren't already in the file, each with a one-line hook angle and a planned_publish that continues the daily 20:00 IST sequence.
+
+## Changing the cadence
+To go back to 5 a day after a Windsor upgrade: set `uploads_per_day` to 5 and `buffer_target` to 10 in state.json, give status.py a per-day upload count, and allow slots at 08:00, 12:00, 16:00, 20:00 and 23:30 IST.
