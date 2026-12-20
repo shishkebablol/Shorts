@@ -14,7 +14,7 @@ Playwright and Chromium are already installed in this environment. ffmpeg is at 
 ## 1. Pick the work (calendar.csv)
 Columns: `id, planned_publish, topic, angle, status, youtube_id, slug, drive_id, note`. Statuses: `planned`, `in_progress`, `rendered` (finished and hosted on Drive, not yet on YouTube), `scheduled`, `failed`.
 
-**Upload backlog first (cheap, do it every run):** for each `rendered` row, oldest first, give it a publish time (rule below) and run step 6.4 with its `drive_id`. If Windsor says the daily upload limit is reached, stop uploading: leave the row `rendered`, set note `waiting for upload quota`, and go on to production. On success, set the row `scheduled` and push.
+**Upload backlog first (cheap, do it every run):** for each `rendered` row, oldest first, give it a publish time (rule below) and run step 6.5 with its `drive_id`. If Windsor says the daily upload limit is reached, stop uploading: leave the row `rendered`, set note `waiting for upload quota`, and go on to production. On success, set the row `scheduled` and push.
 
 **Production:** do it only if, after the backlog step, there are fewer than 10 rows that are `rendered` or future `scheduled`. Otherwise commit and stop.
 - Otherwise take the first `planned` row. Treat an `in_progress` row older than 2 hours as `planned`: a crashed run left it behind.
