@@ -15,7 +15,7 @@ id,planned_publish,topic,angle,status,youtube_id,slug,drive_id,note
 014,2027-01-04T20:00+05:30,How a jet engine works,suck squeeze bang blow,failed,,014-jet-engine,,render OK but Drive storage quota full so upload.mp4 is NOT hosted; free Drive space then re-host (local upload.mp4 or re-run render.py + finish.py); edge-tts also needed retries
 015,2027-01-05T20:00+05:30,What happens to your body in space,you grow taller,failed,,015-body-in-space,,render OK but Drive storage quota still full (2027-01-01T16:18Z) so upload.mp4 is NOT hosted; free Drive space then re-host (local upload.mp4 or re-run tts.py + render.py + finish.py)
 016,2027-01-06T20:00+05:30,Why sunsets are red,the sky filters out blue,failed,,016-why-sunsets-red,,render OK but Drive storage quota still full (2027-01-01T17:18Z) so upload.mp4 is NOT hosted; free Drive space then re-host (local upload.mp4 or the copy sent in chat or re-run tts.py + render.py + finish.py)
-017,2027-01-07T20:00+05:30,How a virus hijacks a cell,a tiny pirate ship,in_progress,,017-virus-hijacks-cell,,claimed 2027-01-01T18:06Z
+017,2027-01-07T20:00+05:30,How a virus hijacks a cell,a tiny pirate ship,failed,,017-virus-hijacks-cell,,render OK but Drive storage quota still full (2027-01-01T18:16Z) so upload.mp4 is NOT hosted; free Drive space then re-host (local upload.mp4 or re-run tts.py + render.py + finish.py)
 018,2027-01-08T20:00+05:30,Why Saturn would float in water,a planet lighter than water,planned,,,,
 019,2027-01-09T20:00+05:30,How GPS needs Einstein,without relativity GPS drifts 10 km a day,planned,,,,
 020,2027-01-10T20:00+05:30,What is inside the Earth's core,hotter than the Sun's surface,planned,,,,
