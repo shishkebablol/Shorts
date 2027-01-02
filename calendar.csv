@@ -25,7 +25,7 @@ id,planned_publish,topic,angle,status,youtube_id,slug,drive_id,note
 024,2027-01-14T20:00+05:30,What if you fell through the Earth,42 minutes to the other side,failed,,024-fall-through-earth,,render OK but Drive storage quota still full (2027-01-02T01:15Z) so upload.mp4 is NOT hosted; free Drive space then re-host (local upload.mp4 or re-run tts.py + render.py + finish.py)
 025,2027-01-15T20:00+05:30,How a lithium battery stores energy,ions shuttling back and forth,failed,,025-lithium-battery,,render OK but Drive storage quota still full (2027-01-02T02:15Z) so upload.mp4 is NOT hosted; free Drive space then re-host (local upload.mp4 or re-run tts.py + render.py + finish.py)
 026,2027-01-16T20:00+05:30,Why bees build hexagons,the most efficient shape in nature,failed,,026-bees-build-hexagons,,render OK but Drive storage quota still full (2027-01-02T03:14Z) so upload.mp4 is NOT hosted; free Drive space then re-host (local upload.mp4 or re-run tts.py + render.py + finish.py)
-027,2027-01-17T20:00+05:30,How a star is born,a cloud collapses into fire,planned,,,,
+027,2027-01-17T20:00+05:30,How a star is born,a cloud collapses into fire,in_progress,,027-star-is-born,,claimed 2027-01-02T04:06:40+00:00
 028,2027-01-18T20:00+05:30,Why your fingers wrinkle in water,built in rain treads,planned,,,,
 029,2027-01-19T20:00+05:30,How a touchscreen knows your finger,your body is part of the circuit,planned,,,,
 030,2027-01-20T20:00+05:30,What happens when stars collide,gold is made in neutron star crashes,planned,,,,
