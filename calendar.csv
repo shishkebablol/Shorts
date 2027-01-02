@@ -31,7 +31,7 @@ id,planned_publish,topic,angle,status,youtube_id,slug,drive_id,note
 030,2027-01-20T20:00+05:30,What happens when stars collide,gold is made in neutron star crashes,failed,,030-stars-collide-gold,,render OK but Drive storage quota still full (2027-01-02T07:14Z) so upload.mp4 is NOT hosted; free Drive space then re-host (local upload.mp4 or the copy sent in chat or re-run tts.py + render.py + finish.py)
 031,2027-01-21T20:00+05:30,Why airplanes fly,wings push air down,failed,,031-why-airplanes-fly,,render OK but Drive storage quota still full (2027-01-02T08:15Z) so upload.mp4 is NOT hosted; free Drive space then re-host (local upload.mp4 or re-run tts.py + render.py + finish.py)
 032,2027-01-22T20:00+05:30,How a tsunami grows,as fast as a jet in deep water,failed,,032-tsunami-grows,,render OK but Drive storage quota still full (2027-01-02T09:14Z) so upload.mp4 is NOT hosted; free Drive space then re-host (local upload.mp4 or re-run tts.py + render.py + finish.py)
-033,2027-01-23T20:00+05:30,Why time slows near mass,your head ages faster than your feet,planned,,,,
+033,2027-01-23T20:00+05:30,Why time slows near mass,your head ages faster than your feet,in_progress,,,,claimed 2027-01-02T10:06:03+00:00
 034,2027-01-24T20:00+05:30,How your heart beats on its own,it has its own electrical spark,planned,,,,
 035,2027-01-25T20:00+05:30,What is a wormhole,a shortcut through space,planned,,,,
 036,2027-01-26T20:00+05:30,How a volcano erupts,a shaken soda bottle the size of a mountain,planned,,,,
