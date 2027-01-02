@@ -1,2 +1,71 @@
 id,planned_publish,topic,angle,status,youtube_id,slug,drive_id,note
 001,2026-12-20T20:00+05:30,You'd die twice in a black hole,two observers see two different deaths,scheduled,0HvP83HIgfo,001-blackhole-die-twice,1_66-ZiyEKBQEsAK8hSEgwXj9Str_0BQ4,
+002,2026-12-23T20:00+05:30,What if the Moon disappeared tonight,Earth would wobble like a dying top,scheduled,,002-moon-disappeared,1L8FR1dIJcxXH6y4bYtCHC_UBs8GrFdFf,uploaded 2026-12-22T08:06:15Z via Windsor; youtube_id unknown, fill in from Studio (also uploaded 2026-12-21T08:05:57Z: DUPLICATE confirmed in Windsor history; publish_at sent was 12-21 and 12-22 20:00 IST, not 12-23; check Studio)
+003,2026-12-24T20:00+05:30,Why you can't fold paper more than 7 times,42 folds reaches the Moon,scheduled,LO992AAqNe0,003-paper-folds-moon,1Ii5SnVZtoSS2R2qS691X8b6IOXtrWShP,
+004,2026-12-25T20:00+05:30,What happens inside a lightning bolt,five times hotter than the Sun's surface,scheduled,InEvcUbyOPo,004-inside-lightning-bolt,1IOJ17qQcHorO48-LduLITjLb6B8kXTjP,
+005,2026-12-26T20:00+05:30,How a neutron star spoon weighs a mountain,one teaspoon = a billion tons,scheduled,A2Fhu5U2SyU,005-neutron-star-spoon,1eJKamvMwdBZkrxdDYxAqvFPShgCnF6VD,
+006,2026-12-27T20:00+05:30,Why ice floats when it shouldn't,almost every other solid sinks,scheduled,M7b8OU0_jW8,006-why-ice-floats,1Wgtbs3Po9Qt_u7bneuJjlQfHNkyzqrh7,
+007,2026-12-28T20:00+05:30,What a tardigrade survives,it survived the vacuum of space,scheduled,phmWKXKRbSQ,007-tardigrade-space-survivor,1HoZVOYPbPjZHHfVIZHYy8qypq6FI_mBA,
+008,2026-12-29T20:00+05:30,How your eye actually sees upside down,your brain flips every image,scheduled,IWBtUfA9qDc,008-eye-sees-upside-down,192lQLqNWBDtGCS41y99ga3QhZhjKoL2T,
+009,2026-12-30T20:00+05:30,Why Venus spins backwards,a day longer than its year,scheduled,GwTkYzhg4Qc,009-venus-spins-backwards,1t2cFH6z_k5Z7_3fqX8CAFydPv2dS6PHA,
+010,2026-12-31T20:00+05:30,How a nuclear reactor boils water,the most advanced kettle ever,scheduled,y_vF6qGJgWE,010-nuclear-reactor-kettle,1YKBmBSm8ENpju2UF8d8yjZ0hqPIF-cBB,
+011,2027-01-01T20:00+05:30,What if Earth stopped spinning,everything flies east at 1600 km/h,scheduled,KSJE3Kg3ZA8,011-earth-stops-spinning,1-QPa_KqQqU5JYpUIchKbmDS2L7hfGBD2,
+012,2027-01-02T20:00+05:30,How black holes evaporate,even black holes die,scheduled,UopqcEPGxkk,012-black-holes-evaporate,1GiNI2AawGSXZomxPXhB035Zk33gnqfZB,
+013,2027-01-03T20:00+05:30,Why the ocean is salty,rivers have been salting it for billions of years,scheduled,i4jklHh8loQ,013-why-ocean-salty,1GosYDrxmMCQjgcI9RB-PJRTU7ccn4VGV,
+014,2027-01-04T20:00+05:30,How a jet engine works,suck squeeze bang blow,failed,,014-jet-engine,,render OK but Drive storage quota full so upload.mp4 is NOT hosted; free Drive space then re-host (local upload.mp4 or re-run render.py + finish.py); edge-tts also needed retries
+015,2027-01-05T20:00+05:30,What happens to your body in space,you grow taller,failed,,015-body-in-space,,render OK but Drive storage quota still full (2027-01-01T16:18Z) so upload.mp4 is NOT hosted; free Drive space then re-host (local upload.mp4 or re-run tts.py + render.py + finish.py)
+016,2027-01-06T20:00+05:30,Why sunsets are red,the sky filters out blue,failed,,016-why-sunsets-red,,render OK but Drive storage quota still full (2027-01-01T17:18Z) so upload.mp4 is NOT hosted; free Drive space then re-host (local upload.mp4 or the copy sent in chat or re-run tts.py + render.py + finish.py)
+017,2027-01-07T20:00+05:30,How a virus hijacks a cell,a tiny pirate ship,failed,,017-virus-hijacks-cell,,render OK but Drive storage quota still full (2027-01-01T18:16Z) so upload.mp4 is NOT hosted; free Drive space then re-host (local upload.mp4 or re-run tts.py + render.py + finish.py)
+018,2027-01-08T20:00+05:30,Why Saturn would float in water,a planet lighter than water,failed,,018-saturn-floats,,render OK but Drive storage quota still full (2027-01-01T19:16Z) so upload.mp4 is NOT hosted; free Drive space then re-host (local upload.mp4 or re-run tts.py + render.py + finish.py)
+019,2027-01-09T20:00+05:30,How GPS needs Einstein,without relativity GPS drifts 10 km a day,failed,,019-gps-needs-einstein,,render OK but Drive storage quota still full (2027-01-01T20:15Z) so upload.mp4 is NOT hosted; free Drive space then re-host (local upload.mp4 or re-run tts.py + render.py + finish.py)
+020,2027-01-10T20:00+05:30,What is inside the Earth's core,hotter than the Sun's surface,failed,,020-inside-earths-core,,render OK but Drive storage quota still full (2027-01-01T21:18Z) so upload.mp4 is NOT hosted; free Drive space then re-host (local upload.mp4 or the copy sent in chat or re-run tts.py + render.py + finish.py)
+021,2027-01-11T20:00+05:30,How a microwave heats food,it shakes water molecules,failed,,021-microwave-heats-food,,render OK but Drive storage quota still full (2027-01-01T22:17Z) so upload.mp4 is NOT hosted; free Drive space then re-host (local upload.mp4 or the copy sent in chat or re-run tts.py + render.py + finish.py)
+022,2027-01-12T20:00+05:30,Why you have a blind spot,there's a hole in your vision right now,failed,,022-blind-spot,,render OK but Drive storage quota still full (2027-01-01T23:16Z) so upload.mp4 is NOT hosted; free Drive space then re-host (local upload.mp4 or the copy sent in chat or re-run tts.py + render.py + finish.py)
+023,2027-01-13T20:00+05:30,How magnets actually work,every magnet is a crowd of spinning electrons,failed,,023-how-magnets-work,,render OK but Drive storage quota still full (2027-01-02T00:14Z) so upload.mp4 is NOT hosted; free Drive space then re-host (local upload.mp4 or the copy sent in chat or re-run tts.py + render.py + finish.py)
+024,2027-01-14T20:00+05:30,What if you fell through the Earth,42 minutes to the other side,failed,,024-fall-through-earth,,render OK but Drive storage quota still full (2027-01-02T01:15Z) so upload.mp4 is NOT hosted; free Drive space then re-host (local upload.mp4 or re-run tts.py + render.py + finish.py)
+025,2027-01-15T20:00+05:30,How a lithium battery stores energy,ions shuttling back and forth,failed,,025-lithium-battery,,render OK but Drive storage quota still full (2027-01-02T02:15Z) so upload.mp4 is NOT hosted; free Drive space then re-host (local upload.mp4 or re-run tts.py + render.py + finish.py)
+026,2027-01-16T20:00+05:30,Why bees build hexagons,the most efficient shape in nature,failed,,026-bees-build-hexagons,,render OK but Drive storage quota still full (2027-01-02T03:14Z) so upload.mp4 is NOT hosted; free Drive space then re-host (local upload.mp4 or re-run tts.py + render.py + finish.py)
+027,2027-01-17T20:00+05:30,How a star is born,a cloud collapses into fire,failed,,027-star-is-born,,render OK but Drive storage quota still full (2027-01-02T04:15Z) so upload.mp4 is NOT hosted; free Drive space then re-host (local upload.mp4 or the copy sent in chat or re-run tts.py + render.py + finish.py)
+028,2027-01-18T20:00+05:30,Why your fingers wrinkle in water,built in rain treads,failed,,028-fingers-wrinkle,,render OK but Drive storage quota still full (2027-01-02T05:16Z) so upload.mp4 is NOT hosted; free Drive space then re-host (local upload.mp4 or the copy sent in chat or re-run tts.py + render.py + finish.py)
+029,2027-01-19T20:00+05:30,How a touchscreen knows your finger,your body is part of the circuit,failed,,029-touchscreen-finger,,render OK but Drive storage quota still full (2027-01-02T06:17Z) so upload.mp4 is NOT hosted; free Drive space then re-host (local upload.mp4 or re-run tts.py + render.py + finish.py)
+030,2027-01-20T20:00+05:30,What happens when stars collide,gold is made in neutron star crashes,failed,,030-stars-collide-gold,,render OK but Drive storage quota still full (2027-01-02T07:14Z) so upload.mp4 is NOT hosted; free Drive space then re-host (local upload.mp4 or the copy sent in chat or re-run tts.py + render.py + finish.py)
+031,2027-01-21T20:00+05:30,Why airplanes fly,wings push air down,failed,,031-why-airplanes-fly,,render OK but Drive storage quota still full (2027-01-02T08:15Z) so upload.mp4 is NOT hosted; free Drive space then re-host (local upload.mp4 or re-run tts.py + render.py + finish.py)
+032,2027-01-22T20:00+05:30,How a tsunami grows,as fast as a jet in deep water,planned,,,,
+033,2027-01-23T20:00+05:30,Why time slows near mass,your head ages faster than your feet,planned,,,,
+034,2027-01-24T20:00+05:30,How your heart beats on its own,it has its own electrical spark,planned,,,,
+035,2027-01-25T20:00+05:30,What is a wormhole,a shortcut through space,planned,,,,
+036,2027-01-26T20:00+05:30,How a volcano erupts,a shaken soda bottle the size of a mountain,planned,,,,
+037,2027-01-27T20:00+05:30,Why glass is transparent,light slips between the atoms,planned,,,,
+038,2027-01-28T20:00+05:30,How a rocket works in empty space,nothing to push against,planned,,,,
+039,2027-01-29T20:00+05:30,Why the Sun won't explode,it's too small to go supernova,planned,,,,
+040,2027-01-30T20:00+05:30,How DNA fits inside every cell,two meters packed into a speck,planned,,,,
+041,2027-01-31T20:00+05:30,What if a planet hit Earth,it already happened and made the Moon,planned,,,,
+042,2027-02-01T20:00+05:30,How noise cancelling headphones work,fighting sound with sound,planned,,,,
+043,2027-02-02T20:00+05:30,Why the Moon always shows one face,tidally locked,planned,,,,
+044,2027-02-03T20:00+05:30,How a solar panel makes electricity,light knocks electrons loose,planned,,,,
+045,2027-02-04T20:00+05:30,What is dark matter,most of the universe is invisible,planned,,,,
+046,2027-02-05T20:00+05:30,Why hurricanes spin,Earth's rotation twists the wind,planned,,,,
+047,2027-02-06T20:00+05:30,How a camera sensor captures light,millions of tiny light buckets,planned,,,,
+048,2027-02-07T20:00+05:30,What happens in a supernova,one star outshines a galaxy,planned,,,,
+049,2027-02-08T20:00+05:30,How muscles actually contract,molecular rowing machines,planned,,,,
+050,2027-02-09T20:00+05:30,Why diamonds are so hard,carbon locked in a perfect cage,planned,,,,
+051,2027-02-10T20:00+05:30,How the internet crosses oceans,cables on the sea floor,planned,,,,
+052,2027-02-11T20:00+05:30,What if you touched the Sun,you'd vaporize before arriving,planned,,,,
+053,2027-02-12T20:00+05:30,How a fridge makes cold,it moves heat it doesn't make cold,planned,,,,
+054,2027-02-13T20:00+05:30,Why we have seasons,it's the tilt not the distance,planned,,,,
+055,2027-02-14T20:00+05:30,How a quasar shines,a black hole brighter than a galaxy,planned,,,,
+056,2027-02-15T20:00+05:30,Why cats always land on their feet,the cat righting reflex,planned,,,,
+057,2027-02-16T20:00+05:30,How an MRI sees inside you,it flips the protons in your body,planned,,,,
+058,2027-02-17T20:00+05:30,What is the speed of light limit,nothing can catch light,planned,,,,
+059,2027-02-18T20:00+05:30,How earthquakes start,plates stuck then snap,planned,,,,
+060,2027-02-19T20:00+05:30,Why Mars is red,the whole planet is rusty,planned,,,,
+061,2027-02-20T20:00+05:30,How a car engine works,thousands of tiny explosions per minute,planned,,,,
+062,2027-02-21T20:00+05:30,What if the Sun became a black hole,Earth's orbit wouldn't change,planned,,,,
+063,2027-02-22T20:00+05:30,How coral reefs are built,animals building cities from their skeletons,planned,,,,
+064,2027-02-23T20:00+05:30,Why you can't hear in space,sound needs something to travel through,planned,,,,
+065,2027-02-24T20:00+05:30,How 3D printers build objects,layer by layer,planned,,,,
+066,2027-02-25T20:00+05:30,What is antimatter,the most expensive substance on Earth,planned,,,,
+067,2027-02-26T20:00+05:30,How plants eat sunlight,solar powered sugar factories,planned,,,,
+068,2027-02-27T20:00+05:30,Why Jupiter protects Earth,a cosmic vacuum cleaner,planned,,,,
+069,2027-02-28T20:00+05:30,How a hydraulic press crushes anything,a small push becomes a giant force,planned,,,,
+070,2027-03-01T20:00+05:30,What happens when you sneeze,faster than a car on a highway,planned,,,,
