@@ -28,7 +28,7 @@ id,planned_publish,topic,angle,status,youtube_id,slug,drive_id,note
 027,2027-01-17T20:00+05:30,How a star is born,a cloud collapses into fire,failed,,027-star-is-born,,render OK but Drive storage quota still full (2027-01-02T04:15Z) so upload.mp4 is NOT hosted; free Drive space then re-host (local upload.mp4 or the copy sent in chat or re-run tts.py + render.py + finish.py)
 028,2027-01-18T20:00+05:30,Why your fingers wrinkle in water,built in rain treads,failed,,028-fingers-wrinkle,,render OK but Drive storage quota still full (2027-01-02T05:16Z) so upload.mp4 is NOT hosted; free Drive space then re-host (local upload.mp4 or the copy sent in chat or re-run tts.py + render.py + finish.py)
 029,2027-01-19T20:00+05:30,How a touchscreen knows your finger,your body is part of the circuit,failed,,029-touchscreen-finger,,render OK but Drive storage quota still full (2027-01-02T06:17Z) so upload.mp4 is NOT hosted; free Drive space then re-host (local upload.mp4 or re-run tts.py + render.py + finish.py)
-030,2027-01-20T20:00+05:30,What happens when stars collide,gold is made in neutron star crashes,planned,,,,
+030,2027-01-20T20:00+05:30,What happens when stars collide,gold is made in neutron star crashes,in_progress,,030-stars-collide-gold,,claimed 2027-01-02T07:06:31+00:00
 031,2027-01-21T20:00+05:30,Why airplanes fly,wings push air down,planned,,,,
 032,2027-01-22T20:00+05:30,How a tsunami grows,as fast as a jet in deep water,planned,,,,
 033,2027-01-23T20:00+05:30,Why time slows near mass,your head ages faster than your feet,planned,,,,
