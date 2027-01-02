@@ -22,7 +22,7 @@ id,planned_publish,topic,angle,status,youtube_id,slug,drive_id,note
 021,2027-01-11T20:00+05:30,How a microwave heats food,it shakes water molecules,failed,,021-microwave-heats-food,,render OK but Drive storage quota still full (2027-01-01T22:17Z) so upload.mp4 is NOT hosted; free Drive space then re-host (local upload.mp4 or the copy sent in chat or re-run tts.py + render.py + finish.py)
 022,2027-01-12T20:00+05:30,Why you have a blind spot,there's a hole in your vision right now,failed,,022-blind-spot,,render OK but Drive storage quota still full (2027-01-01T23:16Z) so upload.mp4 is NOT hosted; free Drive space then re-host (local upload.mp4 or the copy sent in chat or re-run tts.py + render.py + finish.py)
 023,2027-01-13T20:00+05:30,How magnets actually work,every magnet is a crowd of spinning electrons,failed,,023-how-magnets-work,,render OK but Drive storage quota still full (2027-01-02T00:14Z) so upload.mp4 is NOT hosted; free Drive space then re-host (local upload.mp4 or the copy sent in chat or re-run tts.py + render.py + finish.py)
-024,2027-01-14T20:00+05:30,What if you fell through the Earth,42 minutes to the other side,planned,,,,
+024,2027-01-14T20:00+05:30,What if you fell through the Earth,42 minutes to the other side,in_progress,,024-fall-through-earth,,claimed 2027-01-02T01:06Z
 025,2027-01-15T20:00+05:30,How a lithium battery stores energy,ions shuttling back and forth,planned,,,,
 026,2027-01-16T20:00+05:30,Why bees build hexagons,the most efficient shape in nature,planned,,,,
 027,2027-01-17T20:00+05:30,How a star is born,a cloud collapses into fire,planned,,,,
